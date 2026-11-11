@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meus 15 anos, 15 anos depois • Gabi 3.0</title>
+<meta property="og:title" content="Meus 15 anos, 15 anos depois • Aniversário da Gabi">
+<meta property="og:image" content="gabi.png">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#202020;--pink:#e6195f;--rasp:#9a1645;--orange:#f0740e;--cyan:#38e8ff;--lime:#c6ff3d;--cream:#f4efe4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Poppins,sans-serif;
+ background-image:radial-gradient(circle at 20% 10%,rgba(230,25,95,.25),transparent 40%),radial-gradient(circle at 85% 60%,rgba(56,232,255,.12),transparent 40%),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.stars span{position:absolute;font-size:22px;animation:float 6s ease-in-out infinite;opacity:.8}
+@keyframes float{50%{transform:translateY(-18px) rotate(12deg)}}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;justify-content:center;padding:10px;background:#111;border-bottom:3px solid var(--pink)}
+nav button{font-family:VT323,monospace;font-size:22px;background:#c0c0c0;color:#000;border:2px outset #fff;padding:4px 14px;cursor:pointer}
+nav button.on{background:var(--pink);color:#fff;border-style:inset}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 16px 80px}
+section{display:none}section.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.win{background:#1a1a1a;border:3px solid var(--cream);box-shadow:8px 8px 0 var(--pink);margin:26px 0}
+.win .bar{background:linear-gradient(90deg,var(--rasp),var(--pink),var(--orange));font-family:VT323,monospace;font-size:22px;padding:3px 10px;display:flex;justify-content:space-between;color:#fff}
+.win .body{padding:18px}
+h1,h2{font-family:Bungee,cursive;font-weight:400;margin:0}
+h1{font-size:clamp(34px,9vw,64px);line-height:1;text-align:center;color:var(--pink);text-shadow:3px 3px 0 var(--cyan)}
+.sub{font-family:VT323,monospace;font-size:26px;text-align:center;color:var(--lime);margin:8px 0 0}
+.hero img{width:100%;display:block;border:3px solid var(--pink);border-radius:6px}
+.quote{font-family:VT323,monospace;font-size:28px;text-align:center;color:var(--orange);line-height:1.1}
+.count{display:flex;gap:10px;justify-content:center;font-family:Bungee;margin-top:10px}
+.count div{background:#000;border:2px solid var(--cyan);color:var(--cyan);padding:10px 12px;min-width:70px;text-align:center;font-size:28px}
+.count small{display:block;font-family:VT323;font-size:18px;color:var(--cream)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card.loc{grid-column:1/-1;text-align:center}
+.card.loc .v{font-family:Bungee;font-size:clamp(16px,4.5vw,26px);line-height:1.25;color:var(--pink);text-shadow:2px 2px 0 var(--cyan);margin:6px 0}
+.card.big{text-align:center}
+.card .v{display:block;font-family:Bungee;font-size:clamp(30px,8vw,52px);line-height:1;color:var(--pink);text-shadow:2px 2px 0 var(--cyan);margin:6px 0}
+.card{background:#111;border:2px dashed var(--cyan);padding:12px}
+.card b{font-family:VT323;font-size:24px;color:var(--lime);display:block}
+.btn{display:inline-block;font-family:Bungee;background:var(--pink);color:#fff;text-decoration:none;border:0;padding:12px 18px;margin-top:10px;cursor:pointer;box-shadow:4px 4px 0 var(--cyan);font-size:15px;transition:.1s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--cyan)}
+.btns{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:16px}
+.btns .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btns .btn{margin-top:0;text-align:center;}
+.btn.alt{background:var(--orange)}
+iframe{width:100%;height:300px;border:3px solid var(--cream);filter:saturate(.9)}
+.dress{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.dress .ref:empty{display:none}
+.dress .ref{display:block;font-family:VT323;font-size:18px;color:var(--cyan);margin-top:8px;border-top:1px dashed var(--cyan);padding-top:6px}
+@media(max-width:520px){.dress>div{padding:8px;font-size:12px}.dress .e{font-size:28px}}
+.dress>div{background:#111;border:2px solid var(--pink);padding:14px;text-align:center}
+.dress .e{display:block;font-size:40px}
+label{display:block;font-family:VT323;font-size:24px;color:var(--lime);margin-top:12px}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;background:#000;color:var(--cream);border:2px inset #888;padding:10px;font:16px Poppins}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{margin:0;background:#111;border:2px solid var(--cyan);padding:8px 14px;cursor:pointer;color:var(--cream);font-size:22px}
+.radios input{accent-color:var(--pink)}
+.small{font-size:12px;opacity:.7}
+.marquee{background:var(--pink);color:#fff;font-family:VT323;font-size:22px;white-space:nowrap;overflow:hidden;padding:2px 0}
+.marquee span{display:inline-block;padding-left:100%;animation:m 18s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+#ok{display:none;text-align:center}
+.rolar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.trazer{font-family:VT323;font-size:22px;text-align:center;color:var(--cyan);margin:12px 0 0}
+@media(max-width:520px){.rolar{gap:4px}.rolar>div{padding:6px 2px!important;font-size:11px!important}.rolar .e{font-size:22px!important}.rolar b{font-size:16px!important;line-height:1}}
+.rolar>div{background:#111;border:2px solid var(--orange);padding:12px 6px;font-size:14px;text-align:center}
+.rolar .e{font-size:34px}.rolar b{display:block;font-family:VT323;font-size:24px;color:var(--lime)}
+.ork{background:#d4dded;color:#222;border:3px solid #6d84b4;box-shadow:8px 8px 0 var(--pink);margin:26px 0}
+.ork .top{background:#6d84b4;color:#fff;padding:8px 12px;font-weight:700;display:flex;justify-content:space-between}
+.ork .prof{display:flex;gap:12px;padding:12px;background:#e9eff5;border-bottom:1px solid #b9c7e0;align-items:center}
+.av{width:72px;height:72px;overflow:hidden;flex:none;background:#bfd0ea;border:2px solid #fff;outline:1px solid #6d84b4;display:flex;align-items:center;justify-content:center;font-size:30px}
+.rate{font-size:13px;color:#444}
+.dep{display:flex;gap:12px;padding:12px;background:#fff;border-bottom:1px solid #d4dded}
+.dep h4{margin:0;font-size:13px;color:#315a9e}.dep .d{font-size:11px;color:#888;margin-left:6px;font-weight:400}
+.dep p{margin:4px 0 0;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.ork-note{padding:10px 12px;font-size:12px;background:#fdf1f5;color:#9a1645}
+nav{flex-wrap:wrap}
+
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="marquee"><span>★ MEUS 15 ANOS, 15 ANOS DEPOIS ★ GABI 3.0 ★ 28.11.2026 ★ CONFIRMA AÍ ★ BEM-VINDO AO MEU SITE (você é o visitante nº 000015) ★</span></div>
+<nav>
+ <button class="on" data-t="convite">📀 Convite</button>
+ <button data-t="vestuario">👛 Dress code</button>
+ <button data-t="rsvp">💌 Confirmar</button>
+ <button data-t="depoimentos">💬 Depoimentos</button>
+</nav>
+<main>
+
+<section id="convite" class="on">
+ <div class="win hero"><div class="bar"><span>gabi_meus15anos_15anosdepois.jpg</span><span>_ □ ✕</span></div>
+  <div class="body"><img src="gabi.png" alt="Convite: Meus 15 anos, 15 anos depois"></div></div>
+
+ <h1>Gabi 3.0</h1>
+ <p class="sub">&gt; atualização disponível: versão 30.0. Instalar agora? [S/N]_</p>
+
+ <div class="win"><div class="bar"><span>o_que_vai_rolar.exe</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <p class="quote" style="margin:0 0 12px">De volta pro passado: a diversão continua a mesma.</p>
+   <div class="rolar">
+    <div><div class="e">🎲</div><b>Jogos de tabuleiro</b></div>
+    <div><div class="e">🕹</div><b>Video game</b></div>
+    <div><div class="e">🎸</div><b>Roda de violão</b></div>
+    <div><div class="e">💿</div><b>Hits dos anos 2000</b></div>
+    <div><div class="e">🎂🍖</div><b>Comidaaaaa</b></div>
+   </div>
+   <p class="trazer">Quem puder, traz instrumento, jogos de tabuleiro e jogos de Switch.</p>
+  </div></div>
+
+ <div class="count" id="count"></div>
+
+ <div class="win"><div class="bar"><span>informacoes.txt</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <div class="info">
+    <div class="card big"><b>📅 DATA</b><span class="v">28 NOV</span>sábado</div>
+    <div class="card big"><b>⏰ HORÁRIO</b><span class="v">13H30</span>pontualmente anos 2000 (ou quase)</div>
+    <div class="card loc"><b>📍 LOCAL</b><span class="v">Condomínio Vilage, QA, L6<br>Portão, Lauro de Freitas – BA</span><span class="small">(sim, a gente voltou 😏)</span></div>
+   </div>
+   <div class="btns">
+    <a class="btn" href="#" onclick="go('rsvp');return false" style="background:var(--lime);color:#111;box-shadow:4px 4px 0 var(--pink)">💌 CONFIRMAR PRESENÇA</a>
+    <div class="row">
+     <a class="btn" id="gcal" target="_blank" rel="noopener">➕ Google Agenda</a>
+     <a class="btn alt" href="#" id="ics">⬇ Outras agendas (.ics)</a>
+    </div>
+   </div>
+  </div></div>
+
+ <div class="win"><div class="bar"><span>como_chegar.map</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    src="https://maps.google.com/maps?q=-12.865228,-38.295807&z=17&output=embed"></iframe>
+   <a class="btn alt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/VkPdQ2QkSnSBP6kc6">🗺 Abrir no Google Maps</a>
+  </div></div>
+
+ <div class="win"><div class="bar"><span>comeback.exe</span><span>_ □ ✕</span></div>
+  <div class="body quote">“Sim, o maior comeback da história.”<br><span style="color:var(--cyan)">Quem viveu sabe. 😎</span></div></div>
+</section>
+
+<section id="vestuario">
+ <h1>Dress code</h1>
+ <p class="sub">&gt; volta no tempo, mas com estilo_</p>
+ <div class="win"><div class="bar"><span>como_se_vestir.doc</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <p>Roupa dos anos 2000, <b>fantasia de personagem, filme, cantor(a) da época</b> ou, no mínimo, uma referência ao período. Vale tudo, menos ficar de fora!</p>
+   <div class="dress">
+    <div><span class="e">👖</span>Calça de cintura baixa, jeans, baby look<span class="ref"></span></div>
+    <div><span class="e">🦋</span>Borboletinhas, glitter, brilho<span class="ref"></span></div>
+    <div><span class="e">🕶</span>Óculos minúsculos, bandana, boné de aba reta<span class="ref"></span></div>
+    <div><span class="e">🎤</span>Fantasia de cantor(a)/banda da época<span class="ref"></span></div>
+    <div><span class="e">🎬</span>Personagem de filme ou desenho<span class="ref"></span></div>
+    <div><span class="e">📱</span>Acessório: flip phone, MP3, câmera digital<span class="ref"></span></div>
+   </div>
+   
+  </div></div>
+</section>
+
+<section id="rsvp">
+ <h1>Confirme aqui</h1>
+ <p class="sub">&gt; responde logo, não é Orkut pra ficar sem resposta_</p>
+ <div class="win"><div class="bar"><span>rsvp.exe</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <form id="form">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <label>Seu nome</label><input type="text" name="nome" required>
+    <label>Seu WhatsApp</label><input type="tel" name="whatsapp" placeholder="(71) 9 9999-9999" required>
+    <label>Você vai?</label>
+    <div class="radios">
+     <label><input type="radio" name="vai" value="Sim" checked> 🎉 Com certeza</label>
+     <label><input type="radio" name="vai" value="Não"> 😢 Não consigo</label>
+    </div>
+    <div id="extra">
+     <label>Vai levar mais alguém?</label>
+     <input type="number" name="qtd" min="0" max="10" value="0">
+     <label>Nome(s) do(s) acompanhante(s)</label>
+     <textarea name="acompanhantes" rows="2"></textarea>
+    </div>
+    <label>Deixe seu depoimento (opcional)</label><textarea name="depoimento" id="dep" rows="3" maxlength="400" placeholder="Escreve aí: Mal Conheço e Já cOnsIdErO pAkAsSsSs"></textarea>
+    <label style="font-size:14px;font-family:Poppins;color:var(--cream)"><input type="checkbox" id="pub" name="publicar" value="Sim" checked> Pode aparecer na página de Depoimentos</label>
+    <label style="font-size:16px;font-family:Poppins;color:var(--cream)"><input type="checkbox" name="consentimento" value="Sim" required> Aceito receber lembretes e novidades da festa pelo WhatsApp.</label>
+    <button class="btn" type="submit" id="send">ENVIAR 💌</button>
+   </form>
+   <div id="ok"><h2 style="color:var(--lime)">Confirmado! 🎉</h2><p id="okmsg">Te vejo dia 28/11!</p><a class="btn" href="#" onclick="go('depoimentos');return false">Ver depoimentos</a></div>
+   <p class="small" id="err" style="color:#ff6b8b"></p>
+  </div></div>
+</section>
+
+<section id="depoimentos">
+ <h1>Depoimentos</h1>
+ <p class="sub">&gt; mural da Gabi_</p>
+ <div class="ork">
+  <div class="top"><span>Depoimentos</span><span>Início &gt; Perfil &gt; Depoimentos</span></div>
+  <div class="prof"><div class="av"><img src="gabi_perfil.jpg" alt="Gabi" style="width:100%;height:100%;object-fit:cover"></div><div><b>Gabi</b> · 25 anos (com 5 anos de experiência) · aniversariante<br><span class="rate">confiável 😊😊😊 &nbsp; legal 🧊🧊🧊 &nbsp; sexy ❤️❤️❤️</span></div></div>
+  <div id="lista"><div class="dep"><p>Carregando depoimentos…</p></div></div>
+  <div class="ork-note">Os depoimentos aparecem aqui depois que a Gabi aprova. 💌</div>
+ </div>
+ <a class="btn" href="#" onclick="go('rsvp');return false">✍ Escrever depoimento</a>
+</section>
+</main>
+
+<script>
+// nav
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');scrollTo(0,0)});
+// stickers
+const em=['💿','🦋','⭐','📼','💖','🎧','📱','✨','🪩'];const st=document.getElementById('stars');
+for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=Math.random()*95+'%';s.style.top=Math.random()*95+'%';s.style.animationDelay=Math.random()*5+'s';st.appendChild(s)}
+// countdown (Bahia = UTC-3)
+const target=new Date('2026-11-28T13:30:00-03:00');
+function tick(){let d=target-new Date();if(d<0){document.getElementById('count').innerHTML='<div>É HOJE! 🎉</div>';return}
+ const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;
+ document.getElementById('count').innerHTML=[['dias',D],['horas',H],['min',M],['seg',S]].map(x=>`<div>${x[1]}<small>${x[0]}</small></div>`).join('')}
+tick();setInterval(tick,1000);
+// calendar
+const loc='Condomínio Vilage, QA, L6, Portão, Lauro de Freitas - BA';
+document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Meus 15 anos, 15 anos depois – Aniversário da Gabi (30!)')+'&dates=20261128T133000/20261128T210000&ctz=America/Bahia&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent('O maior comeback da história. Dress code: anos 2000!');
+document.getElementById('ics').onclick=e=>{e.preventDefault();
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART;TZID=America/Bahia:20261128T133000','DTEND;TZID=America/Bahia:20261128T210000','SUMMARY:Meus 15 anos, 15 anos depois – Aniversário da Gabi (30!)','LOCATION:'+loc,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='festa-gabi.ics';a.click()};
+// rsvp
+document.querySelectorAll('[name=vai]').forEach(r=>r.onchange=()=>document.getElementById('extra').style.display=r.value==='Sim'?'block':'none');
+
+function go(t){document.querySelector('nav button[data-t='+t+']').click()}
+
+// ====== CONFIGURAÇÃO ======
+// Cole aqui o endereço do Google Apps Script (termina em /exec)
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxEe0JckvEXEc-S-M9_4BybPP-4O4-P53PnV5VUygmpHensDQTPA-ofe2ZcsiZiUElh/exec';
+const CONFIGURADO=SCRIPT_URL.startsWith('https://script.google.com/');
+
+// ====== DEPOIMENTOS ======
+function render(list){const l=document.getElementById('lista');l.innerHTML='';
+ if(!list.length){const r=document.createElement('div');r.className='dep';const p=document.createElement('p');p.textContent='Ainda não tem depoimentos. Seja o primeiro! ✍';r.appendChild(p);l.appendChild(r);return}
+ list.forEach(x=>{const r=document.createElement('div');r.className='dep';
+  const a=document.createElement('div');a.className='av';a.textContent=(x.nome||'?').trim().charAt(0).toUpperCase();
+  const b=document.createElement('div');const h=document.createElement('h4');h.textContent=x.nome;
+  const s=document.createElement('span');s.className='d';s.textContent=x.data;h.appendChild(s);
+  const p=document.createElement('p');p.textContent=x.texto;b.append(h,p);r.append(a,b);l.appendChild(r)})}
+function carregarDepoimentos(){
+ if(!CONFIGURADO){render([]);return}
+ fetch(SCRIPT_URL+'?action=depoimentos').then(r=>r.json()).then(d=>render(d.depoimentos||[])).catch(()=>render([]))}
+carregarDepoimentos();
+document.querySelector('nav button[data-t=depoimentos]').addEventListener('click',carregarDepoimentos);
+
+// ====== ENVIO DO FORMULÁRIO ======
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+ const f=e.target,err=document.getElementById('err'),btn=document.getElementById('send');err.textContent='';
+ if(!CONFIGURADO){err.textContent='O formulário ainda não foi conectado à planilha.';return}
+ btn.disabled=true;btn.textContent='ENVIANDO…';
+ const dados=new URLSearchParams(new FormData(f));
+ fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:dados}).then(()=>{
+  f.style.display='none';document.getElementById('ok').style.display='block';
+  const vai=f.vai.value==='Sim';
+  document.getElementById('okmsg').textContent=(vai?'Te vejo dia 28/11!':'Que pena! Obrigada por avisar.')+(f.depoimento.value.trim()?' Seu depoimento aparece depois que a Gabi aprovar.':'');
+  scrollTo(0,0);
+ }).catch(()=>{err.textContent='Não consegui enviar. Confira a internet e tente de novo.';btn.disabled=false;btn.textContent='ENVIAR 💌'})};
+</script>
+
+<div class="mp" id="mp">
+ <div class="bar"><span>♪ winamp_gabi.exe</span><a href="#" id="mpt" style="color:#fff;text-decoration:none">_</a></div>
+ <div id="mpb">
+  <div class="lcd" id="mpl">▶ aperte play pra entrar no clima</div>
+  <div class="ctl"><button id="mpp">▶</button><input type="range" id="mpv" min="0" max="1" step="0.05" value="0.7" title="volume"></div>
+  <audio id="au" src="musica.mp3" loop preload="none"></audio>
+ </div>
+</div>
+<style>
+.mp{position:fixed;right:10px;bottom:10px;z-index:50;background:#1a1a1a;border:3px solid var(--cream);box-shadow:5px 5px 0 var(--pink);width:220px}
+.mp .bar{background:linear-gradient(90deg,var(--rasp),var(--pink),var(--orange));font-family:VT323,monospace;font-size:18px;padding:2px 8px;display:flex;justify-content:space-between;color:#fff}
+.mp .lcd{background:#000;color:var(--lime);font-family:VT323,monospace;font-size:18px;padding:6px 8px;margin:8px;border:2px inset #555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp .ctl{display:flex;gap:8px;align-items:center;padding:0 8px 8px}
+.mp button{font-family:Bungee;background:var(--pink);color:#fff;border:2px outset #fff;width:42px;height:34px;cursor:pointer}
+.mp input{flex:1;accent-color:var(--pink)}
+.mp.min #mpb{display:none}
+</style>
+<script>
+const au=document.getElementById('au'),mp=document.getElementById('mp'),pb=document.getElementById('mpp'),lcd=document.getElementById('mpl');
+au.volume=.7;
+pb.onclick=()=>{au.paused?au.play():au.pause()};
+au.onplay=()=>{pb.textContent='❚❚';lcd.textContent='♪ tocando: sons dos anos 2000 ♪'};
+au.onpause=()=>{pb.textContent='▶';lcd.textContent='❚❚ pausado'};
+document.getElementById('mpv').oninput=e=>au.volume=e.target.value;
+document.getElementById('mpt').onclick=e=>{e.preventDefault();mp.classList.toggle('min')};
+if(innerWidth<520)mp.classList.add('min');
+</script>
+</body></html>
