@@ -80,7 +80,37 @@ input[type=text],input[type=tel],input[type=number],textarea{width:100%;backgrou
 .ork-note{padding:10px 12px;font-size:12px;background:#fdf1f5;color:#9a1645}
 nav{flex-wrap:wrap}
 
+
+/* ===== LIVROS ===== */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{font-family:VT323,monospace;font-size:20px;background:#111;color:var(--cream);border:2px solid var(--cyan);padding:2px 12px;cursor:pointer}
+.chips button.on{background:var(--cyan);color:#000}
+.livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(max-width:520px){.livros{grid-template-columns:repeat(2,1fr);gap:8px}}
+.liv{background:#111;border:2px solid var(--cream);cursor:pointer;display:flex;flex-direction:column}
+.liv .cv{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:10px;overflow:hidden}
+.liv .cv img{width:100%;height:100%;object-fit:cover;display:block;margin:-10px;width:calc(100% + 20px);height:calc(100% + 20px);max-width:none}
+.liv .cv .n{font-family:VT323,monospace;font-size:22px}
+.liv .cv strong{font-family:Bungee,cursive;font-weight:400;font-size:clamp(13px,3.6vw,17px);line-height:1.1;word-break:break-word}
+.liv .cv em{font-family:VT323,monospace;font-size:18px;font-style:normal;line-height:1}
+.liv .meta{padding:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.liv .meta .tt{width:100%;font-size:13px;line-height:1.2;margin-bottom:2px}
+.liv .meta .tt small{display:block;opacity:.7}
+.liv .tag{font-family:VT323,monospace;font-size:17px;line-height:1;color:var(--lime);border:1px solid var(--lime);padding:1px 6px}
+.liv .tag.more{display:none}.liv.open .tag.more{display:inline-block}
+.liv .plus{font-family:VT323,monospace;font-size:17px;color:var(--cyan);padding:1px 2px}.liv.open .plus{display:none}
+.presente{text-align:center;margin:30px 0}
+.ind{padding:12px;border-bottom:1px dashed var(--cyan)}
+.ind:last-child{border-bottom:0}
+.ind b{font-family:VT323,monospace;font-size:24px;color:var(--lime)}
+.ind .quem{font-size:13px;opacity:.8}
+.ind p{margin:4px 0 0;font-size:14px;white-space:pre-wrap;word-break:break-word}
+#okl{display:none;text-align:center}
+.texto{font-size:15px;line-height:1.5;margin:0 0 14px}
+.texto.caixa{background:#111;border:2px dashed var(--cyan);padding:12px}
 </style>
+
+
 </head>
 <body>
 <div class="stars" id="stars"></div>
@@ -89,6 +119,8 @@ nav{flex-wrap:wrap}
  <button class="on" data-t="convite">📀 Convite</button>
  <button data-t="vestuario">👛 Dress code</button>
  <button data-t="rsvp">💌 Confirmar</button>
+ <button data-t="livros" style="display:none"><!--LIVROS: apague style para reativar-->📚 Livros</button>
+ <button data-t="playlist">🎵 Playlist</button>
  <button data-t="depoimentos">💬 Depoimentos</button>
 </nav>
 <main>
@@ -134,8 +166,8 @@ nav{flex-wrap:wrap}
  <div class="win"><div class="bar"><span>como_chegar.map</span><span>_ □ ✕</span></div>
   <div class="body">
    <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-    src="https://maps.google.com/maps?q=-12.865228,-38.295807&z=17&output=embed"></iframe>
-   <a class="btn alt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/VkPdQ2QkSnSBP6kc6">🗺 Abrir no Google Maps</a>
+    src="https://maps.google.com/maps?q=-12.864056,-38.296667&z=18&output=embed"></iframe>
+   <a class="btn alt" target="_blank" rel="noopener" href="https://goo.gl/maps/X2QTHPRtHFwCUkFx6">🗺 Abrir no Google Maps</a>
   </div></div>
 
  <div class="win"><div class="bar"><span>comeback.exe</span><span>_ □ ✕</span></div>
@@ -190,6 +222,24 @@ nav{flex-wrap:wrap}
   </div></div>
 </section>
 
+<section id="playlist">
+ <h1>Playlist</h1>
+ <p class="sub">&gt; monte a trilha sonora comigo_</p>
+ <div class="win"><div class="bar"><span>playlist_da_festa.m3u</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <p class="texto" style="margin:0 0 12px">Lembra daqueles aniversários que tinha um DJ e um pendrive? Pois é, não vai rolar. Não é porque isso aqui é um túnel do tempo que a gente precisa ser jurássico. Vamos de playlist colaborativa no Spotify mesmo. Clica aí e adiciona suas músicas (sem preguiça, que eu não tô pedindo pra ninguém baixar nada do 4shared, caçar no Ares, eMule, torrent nem nada assim). 🎶</p>
+   <div class="btns">
+    <a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/4SgJ4BxTaYklrwHosqmCj1?si=2Dt2_l43T8qefUWziDRR1g&utm_source=copy-link&pt=2d012db88e7eb4a251cc76c810bdd9a5&pi=VihVwmIERGirq&sci=spotify%3Acard-config%3A5FBsMWEtmscoa2eUi3lZI2" style="background:var(--lime);color:#111;box-shadow:4px 4px 0 var(--pink)">➕ Entrar na playlist e adicionar músicas</a>
+   </div>
+   <p class="small" style="margin-top:12px;text-align:center">Precisa de conta no Spotify (a gratuita serve). Abra o botão verde pelo celular ou pelo computador e toque em "Entrar na playlist".</p>
+   <div style="height:14px"></div>
+   <iframe style="height:480px;border:0;border-radius:12px" src="https://open.spotify.com/embed/playlist/4SgJ4BxTaYklrwHosqmCj1?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist da festa no Spotify"></iframe>
+   <div class="btns" style="margin-top:14px">
+    <a class="btn alt" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/4SgJ4BxTaYklrwHosqmCj1?si=0_1mFSiHQ0al1HHVWG5Rpg&utm_source=copy-link&pi=GLZeP2vQTHyOk&sci=spotify%3Acard-config%3A6RCxeJMBy1crwiZsR9KypO">🎧 Só ouvir no Spotify</a>
+   </div>
+  </div></div>
+</section>
+
 <section id="depoimentos">
  <h1>Depoimentos</h1>
  <p class="sub">&gt; mural da Gabi_</p>
@@ -200,6 +250,55 @@ nav{flex-wrap:wrap}
   <div class="ork-note">Os depoimentos aparecem aqui depois que a Gabi aprova. 💌</div>
  </div>
  <a class="btn" href="#" onclick="go('rsvp');return false">✍ Escrever depoimento</a>
+</section>
+
+<section id="livros">
+ <h1>Livros</h1>
+ <p class="sub">&gt; 30 anos, 30 indicações (+ extras)_</p>
+ <div class="win"><div class="bar"><span>leia_me.txt</span><span>_ □ ✕</span></div>
+  <div class="body"><p class="texto" style="margin:0">Oi! Os livros sempre me acompanharam durante esses anos. Aqui estão 30 indicações. Não sei se são as minhas preferidas, mas são as escolhidas entre as que eu lembrei no dia em que fiz a lista kkkkkk 📚</p>
+   <p class="texto caixa" style="margin:14px 0 0"><b style="font-family:VT323,monospace;font-size:22px;color:var(--lime)">Sobre os extras</b><br>Tem dois extras: livros que li na 2ª e na 3ª série, então talvez não façam mais sentido para o público idoso dessa festa 😅 Mas ainda me lembro da sensação de tentar desvendar os mistérios e de passar a tarde lendo os livros do Sítio. Vale a menção a essas duas obras que me fizeram leitora.</p>
+   <div class="presente" style="margin:18px 0 4px">
+  <a class="btn" href="#" onclick="irIndicar();return false" style="background:var(--lime);color:#111;box-shadow:4px 4px 0 var(--pink)">🎁 Quer me dar um presente? Me indique um livro</a>
+ </div>
+   <p class="texto" style="margin:10px 0 0;text-align:center"><b>Por favor, me dê mais um presente e sugira um livro (leio qualquer coisa, menos autoajuda e coisa de coach).</b></p></div></div>
+
+ <div class="win"><div class="bar"><span>minhas_indicacoes.exe</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <div class="chips" id="chips"></div>
+   <div class="livros" id="livGrid"></div>
+   <p class="small" style="margin-top:12px">Toque em um livro para ver todas as tags.</p>
+  </div></div>
+
+
+ <div class="win"><div class="bar"><span>indicacoes_das_pessoas.txt</span><span>_ □ ✕</span></div>
+  <div class="body" style="padding:6px">
+   <div id="listaInd"><div class="ind"><p>Carregando indicações…</p></div></div>
+   <p class="small" style="padding:8px 12px">As indicações aparecem aqui depois que a Gabi aprova. 📖</p>
+  </div></div>
+</section>
+
+<section id="indicar">
+ <h1>Me indique um livro</h1>
+ <p class="sub">&gt; presente bom é livro bom_</p>
+ <div class="win"><div class="bar"><span>indicar_livro.exe</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <form id="formL">
+    <input type="hidden" name="tipo" value="livro">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <label>Seu nome</label><input type="text" name="nome" required maxlength="80">
+    <label>Nome do livro</label><input type="text" name="livro" required maxlength="120">
+    <label>Autor(a) (opcional)</label><input type="text" name="autor" maxlength="100">
+    <label>Por que você indica? (opcional)</label>
+    <textarea name="motivo" rows="3" maxlength="300" placeholder="Uma frase já ajuda 😄"></textarea>
+    <label style="font-size:14px;font-family:Poppins;color:var(--cream)"><input type="checkbox" name="publicar" value="Sim" checked> Pode aparecer na lista de indicações do site</label>
+    <button class="btn" type="submit" id="sendL">ENVIAR 📚</button>
+   </form>
+   <div id="okl"><h2 style="color:var(--lime)">Indicação recebida! 📚</h2><p>Obrigada! Vou colocar na lista de leitura.</p>
+    <a class="btn" href="#" onclick="voltarLivros();return false">Voltar para os livros</a></div>
+   <p class="small" id="errl" style="color:#ff6b8b"></p>
+   <a class="btn alt" href="#" onclick="voltarLivros();return false">← Voltar</a>
+  </div></div>
 </section>
 </main>
 
@@ -287,5 +386,474 @@ au.onpause=()=>{pb.textContent='▶';lcd.textContent='❚❚ pausado'};
 document.getElementById('mpv').oninput=e=>au.volume=e.target.value;
 document.getElementById('mpt').onclick=e=>{e.preventDefault();mp.classList.toggle('min')};
 if(innerWidth<520)mp.classList.add('min');
+</script>
+
+<script>
+// ====== LIVROS ======
+// capa: deixe "" para mostrar o cartão colorido; ou coloque o caminho da imagem, ex.: "capas/01.jpg"
+const LIVROS=[
+ {
+  "ordem": 1,
+  "extra": false,
+  "titulo": "O Grande Gatsby",
+  "autor": "F. Scott Fitzgerald",
+  "tags": [
+   "drama",
+   "romance",
+   "ambição"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 2,
+  "extra": false,
+  "titulo": "O Maravilhoso Bistrô Francês",
+  "autor": "Nina George",
+  "tags": [
+   "drama",
+   "romance",
+   "recomeços"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 3,
+  "extra": false,
+  "titulo": "O Forte de Nove Torres",
+  "autor": "Qais Akbar Omar",
+  "tags": [
+   "drama",
+   "memória",
+   "família",
+   "guerra"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 4,
+  "extra": false,
+  "titulo": "Sob o Céu de Cabul",
+  "autor": "Andrea Busfield",
+  "tags": [
+   "drama",
+   "sociedade",
+   "família"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 5,
+  "extra": false,
+  "titulo": "O Jardim Secreto",
+  "autor": "Frances Hodgson Burnett",
+  "tags": [
+   "drama",
+   "infantojuvenil",
+   "família",
+   "amizade"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 6,
+  "extra": false,
+  "titulo": "As Pessoas na Plataforma 5",
+  "autor": "Clare Pooley",
+  "tags": [
+   "drama",
+   "romance",
+   "divertido",
+   "cotidiano"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 7,
+  "extra": false,
+  "titulo": "O Auto da Compadecida",
+  "autor": "Ariano Suassuna",
+  "tags": [
+   "drama",
+   "comédia",
+   "divertido",
+   "cultura popular",
+   "nacional"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 8,
+  "extra": false,
+  "titulo": "Meu Pé de Laranja Lima",
+  "autor": "José Mauro de Vasconcelos",
+  "tags": [
+   "drama",
+   "infantojuvenil",
+   "família",
+   "infância",
+   "nacional"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 9,
+  "extra": false,
+  "titulo": "Quarto de Despejo",
+  "autor": "Carolina Maria de Jesus",
+  "tags": [
+   "drama",
+   "biografia",
+   "desigualdade social",
+   "nacional"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 10,
+  "extra": false,
+  "titulo": "Um Defeito de Cor",
+  "autor": "Ana Maria Gonçalves",
+  "tags": [
+   "drama",
+   "romance",
+   "histórico",
+   "família",
+   "nacional"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 11,
+  "extra": false,
+  "titulo": "Os Homens que Não Amavam as Mulheres",
+  "autor": "Stieg Larsson",
+  "tags": [
+   "suspense",
+   "investigação",
+   "policial"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 12,
+  "extra": false,
+  "titulo": "Um Dia",
+  "autor": "David Nicholls",
+  "tags": [
+   "drama",
+   "romance",
+   "relacionamento"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 13,
+  "extra": false,
+  "titulo": "Água para Elefantes",
+  "autor": "Sara Gruen",
+  "tags": [
+   "drama",
+   "romance",
+   "circo"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 14,
+  "extra": false,
+  "titulo": "Comédias da Vida Privada",
+  "autor": "Luis Fernando Verissimo",
+  "tags": [
+   "crônica",
+   "comédia",
+   "divertido",
+   "cotidiano",
+   "família",
+   "nacional"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 15,
+  "extra": false,
+  "titulo": "Meridiana",
+  "autor": "Eliana Alves Cruz",
+  "tags": [
+   "drama",
+   "família",
+   "memória",
+   "nacional"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 16,
+  "extra": false,
+  "titulo": "Em Defesa de Jacob",
+  "autor": "William Landay",
+  "tags": [
+   "suspense",
+   "drama",
+   "família",
+   "tribunal"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 17,
+  "extra": false,
+  "titulo": "A Sombra do Vento",
+  "autor": "Carlos Ruiz Zafón",
+  "tags": [
+   "suspense",
+   "drama",
+   "mistério",
+   "romance"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 18,
+  "extra": false,
+  "titulo": "Mentirosos",
+  "autor": "E. Lockhart",
+  "tags": [
+   "suspense",
+   "drama",
+   "família",
+   "mistério"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 19,
+  "extra": false,
+  "titulo": "Criaturas Extraordinariamente Brilhantes",
+  "autor": "Shelby Van Pelt",
+  "tags": [
+   "drama",
+   "divertido",
+   "amizade",
+   "luto"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 20,
+  "extra": false,
+  "titulo": "Tartarugas Até Lá Embaixo / O Teorema de Katherine",
+  "autor": "John Green",
+  "tags": [
+   "drama",
+   "romance",
+   "saúde mental",
+   "amizade"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 21,
+  "extra": false,
+  "titulo": "Para Gostar de Ler: Histórias Divertidas (Vol. 13)",
+  "autor": "Stanislaw Ponte Preta, Fernando Veríssimo, Lima Barreto e outros autores",
+  "tags": [
+   "crônica",
+   "comédia",
+   "divertido",
+   "nacional"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 22,
+  "extra": false,
+  "titulo": "Querida Tia",
+  "autor": "Valérie Perrin",
+  "tags": [
+   "drama",
+   "família",
+   "mistério"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 23,
+  "extra": false,
+  "titulo": "Por Trás de Seus Olhos",
+  "autor": "Sarah Pinborough",
+  "tags": [
+   "suspense",
+   "psicológico",
+   "mistério"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 24,
+  "extra": false,
+  "titulo": "O Menino do Pijama Listrado",
+  "autor": "John Boyne",
+  "tags": [
+   "drama",
+   "histórico",
+   "família"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 25,
+  "extra": false,
+  "titulo": "Extraordinário",
+  "autor": "R. J. Palacio",
+  "tags": [
+   "drama",
+   "família",
+   "escola",
+   "superação"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 26,
+  "extra": false,
+  "titulo": "As Cavernas de Aço",
+  "autor": "Isaac Asimov",
+  "tags": [
+   "suspense",
+   "ficção científica",
+   "policial"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 27,
+  "extra": false,
+  "titulo": "Antes que o Café Esfrie",
+  "autor": "Toshikazu Kawaguchi",
+  "tags": [
+   "drama",
+   "fantasia",
+   "família",
+   "tempo"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 28,
+  "extra": false,
+  "titulo": "A Correspondente",
+  "autor": "Virginia Evans",
+  "tags": [
+   "drama",
+   "romance",
+   "cotidiano"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 29,
+  "extra": false,
+  "titulo": "A Paciente Silenciosa",
+  "autor": "Alex Michaelides",
+  "tags": [
+   "suspense",
+   "psicológico",
+   "mistério"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": 30,
+  "extra": false,
+  "titulo": "O Homem que Calculava",
+  "autor": "Malba Tahan",
+  "tags": [
+   "aventura",
+   "divertido",
+   "matemática",
+   "nacional"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": null,
+  "extra": true,
+  "titulo": "Assassinato no Avião da Meia-Noite",
+  "autor": "Gaby Waters e Graham Round",
+  "tags": [
+   "suspense",
+   "mistério",
+   "infantojuvenil"
+  ],
+  "capa": ""
+ },
+ {
+  "ordem": null,
+  "extra": true,
+  "titulo": "Sítio do Picapau Amarelo",
+  "autor": "Monteiro Lobato",
+  "tags": [
+   "aventura",
+   "fantasia",
+   "divertido",
+   "família",
+   "infantojuvenil",
+   "nacional"
+  ],
+  "capa": ""
+ }
+];
+const FILTROS=['todos','romance','suspense','mistério','nacional','divertido','família','infantojuvenil'];
+const CORES=[['#e6195f','#fff'],['#9a1645','#fff'],['#f0740e','#111'],['#38e8ff','#111'],['#c6ff3d','#111']];
+let filtroAtual='todos';
+function renderChips(){const c=document.getElementById('chips');c.innerHTML='';
+ FILTROS.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f;if(f===filtroAtual)b.className='on';
+  b.onclick=()=>{filtroAtual=f;renderChips();renderLivros()};c.appendChild(b)})}
+function renderLivros(){const g=document.getElementById('livGrid');g.innerHTML='';
+ LIVROS.forEach((b,i)=>{
+  if(filtroAtual!=='todos'&&!b.tags.includes(filtroAtual))return;
+  const c=document.createElement('div');c.className='liv';c.onclick=()=>c.classList.toggle('open');
+  const cv=document.createElement('div');cv.className='cv';
+  const rotulo=b.extra?'EXTRA':'#'+b.ordem;
+  const m=document.createElement('div');m.className='meta';
+  if(b.capa){const im=document.createElement('img');im.src=b.capa;im.alt='Capa de '+b.titulo;im.loading='lazy';cv.appendChild(im);
+   const t=document.createElement('div');t.className='tt';const s=document.createElement('b');s.textContent=rotulo+' · '+b.titulo;
+   const a=document.createElement('small');a.textContent=b.autor;t.append(s,a);m.appendChild(t)}
+  else{const co=CORES[i%CORES.length];cv.style.background=co[0];cv.style.color=co[1];
+   const n=document.createElement('span');n.className='n';n.textContent=rotulo;
+   const t=document.createElement('strong');t.textContent=b.titulo;
+   const a=document.createElement('em');a.textContent=b.autor;cv.append(n,t,a)}
+  b.tags.forEach((t,k)=>{const s=document.createElement('span');s.className='tag'+(k>=3?' more':'');s.textContent=t;m.appendChild(s)});
+  if(b.tags.length>3){const p=document.createElement('span');p.className='plus';p.textContent='+'+(b.tags.length-3);m.appendChild(p)}
+  c.append(cv,m);g.appendChild(c)})}
+renderChips();renderLivros();
+
+// indicações das pessoas
+function renderInd(list){const l=document.getElementById('listaInd');l.innerHTML='';
+ if(!list.length){const r=document.createElement('div');r.className='ind';const p=document.createElement('p');p.textContent='Ainda não tem indicações. Seja a primeira pessoa! 📖';r.appendChild(p);l.appendChild(r);return}
+ list.forEach(x=>{const r=document.createElement('div');r.className='ind';
+  const h=document.createElement('b');h.textContent='📖 '+x.livro+(x.autor?' — '+x.autor:'');
+  const q=document.createElement('div');q.className='quem';q.textContent='indicado por '+x.nome;r.append(h,q);
+  if(x.motivo){const p=document.createElement('p');p.textContent=x.motivo;r.appendChild(p)}
+  l.appendChild(r)})}
+function carregarIndicacoes(){
+ if(!CONFIGURADO){renderInd([]);return}
+ fetch(SCRIPT_URL+'?action=livros').then(r=>r.json()).then(d=>renderInd(d.livros||[])).catch(()=>renderInd([]))}
+carregarIndicacoes();
+document.querySelector('nav button[data-t=livros]').addEventListener('click',carregarIndicacoes);
+
+// página do formulário (fica "dentro" da aba Livros)
+function irIndicar(){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+ document.getElementById('indicar').classList.add('on');scrollTo(0,0)}
+function voltarLivros(){go('livros')}
+
+document.getElementById('formL').onsubmit=e=>{e.preventDefault();
+ const f=e.target,err=document.getElementById('errl'),btn=document.getElementById('sendL');err.textContent='';
+ if(!CONFIGURADO){err.textContent='O formulário ainda não foi conectado à planilha.';return}
+ btn.disabled=true;btn.textContent='ENVIANDO…';
+ fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(()=>{
+  f.style.display='none';document.getElementById('okl').style.display='block';scrollTo(0,0);
+ }).catch(()=>{err.textContent='Não consegui enviar. Confira a internet e tente de novo.';btn.disabled=false;btn.textContent='ENVIAR 📚'})};
 </script>
 </body></html>
