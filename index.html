@@ -249,7 +249,7 @@ nav{flex-wrap:wrap}
   <div id="lista"><div class="dep"><p>Carregando depoimentos…</p></div></div>
   <div class="ork-note">Os depoimentos aparecem aqui depois que a Gabi aprova. 💌</div>
  </div>
- <a class="btn" href="#" onclick="go('rsvp');return false">✍ Escrever depoimento</a>
+ <a class="btn" href="#" onclick="irDepoimento();return false">✍ Escrever depoimento</a>
 </section>
 
 <section id="livros">
@@ -300,6 +300,27 @@ nav{flex-wrap:wrap}
    <a class="btn alt" href="#" onclick="voltarLivros();return false">← Voltar</a>
   </div></div>
 </section>
+<section id="novodep">
+ <h1>Escrever depoimento</h1>
+ <p class="sub">&gt; deixa seu recado no mural_</p>
+ <div class="win"><div class="bar"><span>novo_depoimento.exe</span><span>_ □ ✕</span></div>
+  <div class="body">
+   <form id="formD">
+    <input type="hidden" name="tipo" value="depoimento">
+    <input type="hidden" name="publicar" value="Sim">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <label>Seu nome</label><input type="text" name="nome" required maxlength="80">
+    <label>Seu depoimento</label>
+    <textarea name="depoimento" rows="4" required maxlength="400" placeholder="Escreve aí: Mal Conheço e Já cOnsIdErO pAkAsSsSs"></textarea>
+    <p class="small">Ele aparece no mural depois que a Gabi aprovar.</p>
+    <button class="btn" type="submit" id="sendD">ENVIAR ✍</button>
+   </form>
+   <div id="okd" style="display:none;text-align:center"><h2 style="color:var(--lime)">Depoimento recebido! 💌</h2><p>Ele aparece no mural depois que a Gabi aprovar.</p>
+    <a class="btn" href="#" onclick="go('depoimentos');return false">Ver depoimentos</a></div>
+   <p class="small" id="errd" style="color:#ff6b8b"></p>
+   <a class="btn alt" href="#" onclick="go('depoimentos');return false">← Voltar</a>
+  </div></div>
+</section>
 </main>
 
 <script>
@@ -326,6 +347,11 @@ document.getElementById('ics').onclick=e=>{e.preventDefault();
 document.querySelectorAll('[name=vai]').forEach(r=>r.onchange=()=>document.getElementById('extra').style.display=r.value==='Sim'?'block':'none');
 
 function go(t){document.querySelector('nav button[data-t='+t+']').click()}
+// link direto para uma aba: site/#livros, #playlist, #rsvp, #vestuario, #depoimentos
+function abrirPeloLink(){const t=location.hash.replace('#','');
+ const b=document.querySelector('nav button[data-t="'+t+'"]');if(b)b.click()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>history.replaceState(null,'','#'+b.dataset.t)));
+window.addEventListener('hashchange',abrirPeloLink);
 
 // ====== CONFIGURAÇÃO ======
 // Cole aqui o endereço do Google Apps Script (termina em /exec)
@@ -858,5 +884,21 @@ document.getElementById('formL').onsubmit=e=>{e.preventDefault();
  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(()=>{
   f.style.display='none';document.getElementById('okl').style.display='block';scrollTo(0,0);
  }).catch(()=>{err.textContent='Não consegui enviar. Confira a internet e tente de novo.';btn.disabled=false;btn.textContent='ENVIAR 📚'})};
+
+// ====== NOVO DEPOIMENTO ======
+function irDepoimento(){
+ const f=document.getElementById('formD');f.reset();f.style.display='';
+ document.getElementById('okd').style.display='none';document.getElementById('errd').textContent='';
+ const b=document.getElementById('sendD');b.disabled=false;b.textContent='ENVIAR ✍';
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+ document.getElementById('novodep').classList.add('on');scrollTo(0,0)}
+document.getElementById('formD').onsubmit=e=>{e.preventDefault();
+ const f=e.target,err=document.getElementById('errd'),btn=document.getElementById('sendD');err.textContent='';
+ if(!CONFIGURADO){err.textContent='O formulário ainda não foi conectado à planilha.';return}
+ btn.disabled=true;btn.textContent='ENVIANDO…';
+ fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(()=>{
+  f.style.display='none';document.getElementById('okd').style.display='block';scrollTo(0,0);
+ }).catch(()=>{err.textContent='Não consegui enviar. Confira a internet e tente de novo.';btn.disabled=false;btn.textContent='ENVIAR ✍'})};
+abrirPeloLink();
 </script>
 </body></html>
