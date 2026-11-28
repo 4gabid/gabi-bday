@@ -844,6 +844,9 @@ document.querySelector('nav button[data-t=livros]').addEventListener('click',car
 
 // página do formulário (fica "dentro" da aba Livros)
 function irIndicar(){
+ const fl=document.getElementById('formL');fl.reset();fl.style.display='';
+ document.getElementById('okl').style.display='none';document.getElementById('errl').textContent='';
+ const bl=document.getElementById('sendL');bl.disabled=false;bl.textContent='ENVIAR 📚';
  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
  document.getElementById('indicar').classList.add('on');scrollTo(0,0)}
 function voltarLivros(){go('livros')}
