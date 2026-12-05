@@ -88,8 +88,8 @@ nav{flex-wrap:wrap}
 .livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 @media(max-width:520px){.livros{grid-template-columns:repeat(2,1fr);gap:8px}}
 .liv{background:#111;border:2px solid var(--cream);cursor:pointer;display:flex;flex-direction:column}
-.liv .cv{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:10px;overflow:hidden}
-.liv .cv img{width:100%;height:100%;object-fit:cover;display:block;margin:-10px;width:calc(100% + 20px);height:calc(100% + 20px);max-width:none}
+.liv .cv{position:relative;aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:10px;overflow:hidden}
+.liv .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
 .liv .cv .n{font-family:VT323,monospace;font-size:22px}
 .liv .cv strong{font-family:Bungee,cursive;font-weight:400;font-size:clamp(13px,3.6vw,17px);line-height:1.1;word-break:break-word}
 .liv .cv em{font-family:VT323,monospace;font-size:18px;font-style:normal;line-height:1}
@@ -97,6 +97,9 @@ nav{flex-wrap:wrap}
 .liv .meta .tt{width:100%;font-size:13px;line-height:1.2;margin-bottom:2px}
 .liv .meta .tt small{display:block;opacity:.7}
 .liv .tag{font-family:VT323,monospace;font-size:17px;line-height:1;color:var(--lime);border:1px solid var(--lime);padding:1px 6px}
+.liv .tag.nacional{background:var(--lime);color:#111;font-weight:700;border-color:var(--lime);box-shadow:2px 2px 0 var(--pink)}
+.chips button.nacional{border-color:var(--lime);color:var(--lime)}
+.chips button.nacional.on{background:var(--lime);color:#111}
 .liv .tag.more{display:none}.liv.open .tag.more{display:inline-block}
 .liv .plus{font-family:VT323,monospace;font-size:17px;color:var(--cyan);padding:1px 2px}.liv.open .plus{display:none}
 .presente{text-align:center;margin:30px 0}
@@ -428,7 +431,7 @@ const LIVROS=[
    "romance",
    "ambição"
   ],
-  "capa": ""
+  "capa": "capas/01.jpg"
  },
  {
   "ordem": 2,
@@ -440,7 +443,7 @@ const LIVROS=[
    "romance",
    "recomeços"
   ],
-  "capa": ""
+  "capa": "capas/02.jpg"
  },
  {
   "ordem": 3,
@@ -453,7 +456,7 @@ const LIVROS=[
    "família",
    "guerra"
   ],
-  "capa": ""
+  "capa": "capas/03.jpg"
  },
  {
   "ordem": 4,
@@ -465,7 +468,7 @@ const LIVROS=[
    "sociedade",
    "família"
   ],
-  "capa": ""
+  "capa": "capas/04.jpg"
  },
  {
   "ordem": 5,
@@ -478,7 +481,7 @@ const LIVROS=[
    "família",
    "amizade"
   ],
-  "capa": ""
+  "capa": "capas/05.jpg"
  },
  {
   "ordem": 6,
@@ -491,7 +494,7 @@ const LIVROS=[
    "divertido",
    "cotidiano"
   ],
-  "capa": ""
+  "capa": "capas/06.jpg"
  },
  {
   "ordem": 7,
@@ -505,7 +508,7 @@ const LIVROS=[
    "cultura popular",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/07.jpg"
  },
  {
   "ordem": 8,
@@ -519,7 +522,7 @@ const LIVROS=[
    "infância",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/08.jpg"
  },
  {
   "ordem": 9,
@@ -532,7 +535,7 @@ const LIVROS=[
    "desigualdade social",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/09.jpg"
  },
  {
   "ordem": 10,
@@ -546,7 +549,7 @@ const LIVROS=[
    "família",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/10.jpg"
  },
  {
   "ordem": 11,
@@ -558,7 +561,7 @@ const LIVROS=[
    "investigação",
    "policial"
   ],
-  "capa": ""
+  "capa": "capas/11.jpg"
  },
  {
   "ordem": 12,
@@ -570,7 +573,7 @@ const LIVROS=[
    "romance",
    "relacionamento"
   ],
-  "capa": ""
+  "capa": "capas/12.jpg"
  },
  {
   "ordem": 13,
@@ -582,7 +585,7 @@ const LIVROS=[
    "romance",
    "circo"
   ],
-  "capa": ""
+  "capa": "capas/13.jpg"
  },
  {
   "ordem": 14,
@@ -597,7 +600,7 @@ const LIVROS=[
    "família",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/14.jpg"
  },
  {
   "ordem": 15,
@@ -610,7 +613,7 @@ const LIVROS=[
    "memória",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/15.jpg"
  },
  {
   "ordem": 16,
@@ -623,7 +626,7 @@ const LIVROS=[
    "família",
    "tribunal"
   ],
-  "capa": ""
+  "capa": "capas/16.jpg"
  },
  {
   "ordem": 17,
@@ -636,7 +639,7 @@ const LIVROS=[
    "mistério",
    "romance"
   ],
-  "capa": ""
+  "capa": "capas/17.jpg"
  },
  {
   "ordem": 18,
@@ -649,7 +652,7 @@ const LIVROS=[
    "família",
    "mistério"
   ],
-  "capa": ""
+  "capa": "capas/18.jpg"
  },
  {
   "ordem": 19,
@@ -662,12 +665,12 @@ const LIVROS=[
    "amizade",
    "luto"
   ],
-  "capa": ""
+  "capa": "capas/19.jpg"
  },
  {
   "ordem": 20,
   "extra": false,
-  "titulo": "Tartarugas Até Lá Embaixo / O Teorema de Katherine",
+  "titulo": "O Teorema de Katherine",
   "autor": "John Green",
   "tags": [
    "drama",
@@ -675,7 +678,7 @@ const LIVROS=[
    "saúde mental",
    "amizade"
   ],
-  "capa": ""
+  "capa": "capas/20.jpg"
  },
  {
   "ordem": 21,
@@ -688,7 +691,7 @@ const LIVROS=[
    "divertido",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/21.jpg"
  },
  {
   "ordem": 22,
@@ -700,7 +703,7 @@ const LIVROS=[
    "família",
    "mistério"
   ],
-  "capa": ""
+  "capa": "capas/22.jpg"
  },
  {
   "ordem": 23,
@@ -712,7 +715,7 @@ const LIVROS=[
    "psicológico",
    "mistério"
   ],
-  "capa": ""
+  "capa": "capas/23.jpg"
  },
  {
   "ordem": 24,
@@ -724,7 +727,7 @@ const LIVROS=[
    "histórico",
    "família"
   ],
-  "capa": ""
+  "capa": "capas/24.jpg"
  },
  {
   "ordem": 25,
@@ -737,7 +740,7 @@ const LIVROS=[
    "escola",
    "superação"
   ],
-  "capa": ""
+  "capa": "capas/25.jpg"
  },
  {
   "ordem": 26,
@@ -749,7 +752,7 @@ const LIVROS=[
    "ficção científica",
    "policial"
   ],
-  "capa": ""
+  "capa": "capas/26.jpg"
  },
  {
   "ordem": 27,
@@ -762,7 +765,7 @@ const LIVROS=[
    "família",
    "tempo"
   ],
-  "capa": ""
+  "capa": "capas/27.jpg"
  },
  {
   "ordem": 28,
@@ -774,7 +777,7 @@ const LIVROS=[
    "romance",
    "cotidiano"
   ],
-  "capa": ""
+  "capa": "capas/28.jpg"
  },
  {
   "ordem": 29,
@@ -786,7 +789,7 @@ const LIVROS=[
    "psicológico",
    "mistério"
   ],
-  "capa": ""
+  "capa": "capas/29.jpg"
  },
  {
   "ordem": 30,
@@ -799,7 +802,7 @@ const LIVROS=[
    "matemática",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/30.jpg"
  },
  {
   "ordem": null,
@@ -811,7 +814,7 @@ const LIVROS=[
    "mistério",
    "infantojuvenil"
   ],
-  "capa": ""
+  "capa": "capas/31.jpg"
  },
  {
   "ordem": null,
@@ -826,14 +829,14 @@ const LIVROS=[
    "infantojuvenil",
    "nacional"
   ],
-  "capa": ""
+  "capa": "capas/32.jpg"
  }
 ];
 const FILTROS=['todos','romance','suspense','mistério','nacional','divertido','família','infantojuvenil'];
 const CORES=[['#e6195f','#fff'],['#9a1645','#fff'],['#f0740e','#111'],['#38e8ff','#111'],['#c6ff3d','#111']];
 let filtroAtual='todos';
 function renderChips(){const c=document.getElementById('chips');c.innerHTML='';
- FILTROS.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f;if(f===filtroAtual)b.className='on';
+ FILTROS.forEach(f=>{const b=document.createElement('button');b.type='button';b.textContent=f==='nacional'?'★ nacional':f;b.className=(f==='nacional'?'nacional ':'')+(f===filtroAtual?'on':'');
   b.onclick=()=>{filtroAtual=f;renderChips();renderLivros()};c.appendChild(b)})}
 function renderLivros(){const g=document.getElementById('livGrid');g.innerHTML='';
  LIVROS.forEach((b,i)=>{
@@ -842,14 +845,17 @@ function renderLivros(){const g=document.getElementById('livGrid');g.innerHTML='
   const cv=document.createElement('div');cv.className='cv';
   const rotulo=b.extra?'EXTRA':'#'+b.ordem;
   const m=document.createElement('div');m.className='meta';
-  if(b.capa){const im=document.createElement('img');im.src=b.capa;im.alt='Capa de '+b.titulo;im.loading='lazy';cv.appendChild(im);
+  const co=CORES[i%CORES.length];cv.style.background=co[0];cv.style.color=co[1];
+  const n=document.createElement('span');n.className='n';n.textContent=rotulo;
+  const t0=document.createElement('strong');t0.textContent=b.titulo;
+  const a0=document.createElement('em');a0.textContent=b.autor;cv.append(n,t0,a0);
+  if(b.capa){const im=document.createElement('img');im.src=b.capa;im.alt='Capa de '+b.titulo;im.loading='lazy';
    const t=document.createElement('div');t.className='tt';const s=document.createElement('b');s.textContent=rotulo+' · '+b.titulo;
-   const a=document.createElement('small');a.textContent=b.autor;t.append(s,a);m.appendChild(t)}
-  else{const co=CORES[i%CORES.length];cv.style.background=co[0];cv.style.color=co[1];
-   const n=document.createElement('span');n.className='n';n.textContent=rotulo;
-   const t=document.createElement('strong');t.textContent=b.titulo;
-   const a=document.createElement('em');a.textContent=b.autor;cv.append(n,t,a)}
-  b.tags.forEach((t,k)=>{const s=document.createElement('span');s.className='tag'+(k>=3?' more':'');s.textContent=t;m.appendChild(s)});
+   const a=document.createElement('small');a.textContent=b.autor;t.append(s,a);
+   im.onerror=()=>{im.remove();t.remove()};
+   cv.appendChild(im);m.appendChild(t)}
+  const tags=[...b.tags].sort((x,y)=>(y==='nacional')-(x==='nacional'));
+  tags.forEach((t,k)=>{const s=document.createElement('span');s.className='tag'+(k>=3?' more':'')+(t==='nacional'?' nacional':'');s.textContent=t==='nacional'?'★ nacional':t;m.appendChild(s)});
   if(b.tags.length>3){const p=document.createElement('span');p.className='plus';p.textContent='+'+(b.tags.length-3);m.appendChild(p)}
   c.append(cv,m);g.appendChild(c)})}
 renderChips();renderLivros();
